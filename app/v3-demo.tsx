@@ -567,8 +567,10 @@ function DeviceExperience({ solution, active, onSolutionChange, setup, setSetup,
   const [bluetoothConnected, setBluetoothConnected] = useState(false);
   const [showGuide, setShowGuide] = useState(true);
   const [showDebug, setShowDebug] = useState(true);
+  const [embedded, setEmbedded] = useState(false);
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("embedded") === "1") {
+      setEmbedded(true);
       setShowGuide(false);
       setShowDebug(false);
     }
@@ -1502,10 +1504,10 @@ function DeviceExperience({ solution, active, onSolutionChange, setup, setSetup,
     <main className="demo-shell" onPointerMove={resetIdle} style={active ? undefined : { display: "none" }}>
       <header className="topbar">
         <div className="brand-block"><span className="eyebrow">MOMCOZY · V3 PRO</span><h1>整机交互 Demo</h1></div>
-        <div className="solution-switch" aria-label="交互方案">
+        {!embedded && <div className="solution-switch" aria-label="交互方案">
           <button className={solution === 1 ? "active" : ""} onClick={() => onSolutionChange(1)}>方案一</button>
           <button className={solution === 2 ? "active" : ""} onClick={() => onSolutionChange(2)}>方案二</button>
-        </div>
+        </div>}
       </header>
 
       <section className="workspace">
@@ -1604,7 +1606,7 @@ function DeviceExperience({ solution, active, onSolutionChange, setup, setSetup,
             {solution === 1 && <button onClick={() => factoryState === "resetConfirm" ? cancelFactoryReset() : openLevel("right")} disabled={deviceControlsLocked && factoryState !== "resetConfirm"} aria-label="Right"><img className="button-art" src="/assets/v5/device-buttons/Right.svg" alt="Right" /></button>}
           </div>
         </div>
-        <div className="status-toast"><span className={visiblePowered ? "dot on" : "dot"} />{visibleToast}</div>
+        {!(embedded && visibleToast.startsWith("长按圆屏 2 秒")) && <div className="status-toast"><span className={visiblePowered ? "dot on" : "dot"} />{visibleToast}</div>}
       </section>
 
       <aside className="guide-panel">

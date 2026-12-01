@@ -567,6 +567,12 @@ function DeviceExperience({ solution, active, onSolutionChange, setup, setSetup,
   const [bluetoothConnected, setBluetoothConnected] = useState(false);
   const [showGuide, setShowGuide] = useState(true);
   const [showDebug, setShowDebug] = useState(true);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("embedded") === "1") {
+      setShowGuide(false);
+      setShowDebug(false);
+    }
+  }, []);
   const [toast, setToast] = useState("长按圆屏 2 秒开机");
   const [holdProgress, setHoldProgress] = useState(0);
   const [powerOnPromptActivity, setPowerOnPromptActivity] = useState(0);
